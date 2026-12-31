@@ -9,9 +9,9 @@
 import UIKit
 
 // Basic App-/WebView-configuration
-let appTitle = "iOS PWA Wrapper"
+let appTitle = "Nes Corruptor"
 let webAppUrl = URL(string: "https://websim.com/@Idk_JK/nes-corruptor")
-let allowedOrigin = "leasingrechnen.at"
+let allowedOrigin = "websim.com"
 let menuButtonTitle = NSLocalizedString("menu", comment: "")
 let menuButtonJavascript = """
     $('.button-collapse').sideNav('show');
