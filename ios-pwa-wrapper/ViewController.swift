@@ -30,7 +30,7 @@ class ViewController: UIViewController {
     super.viewDidLoad()
     self.title = appTitle
     setupApp()
-    self.navigationController?.setNavigationBarHidden(true, animated: false)
+    
 }
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
