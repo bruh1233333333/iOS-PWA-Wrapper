@@ -10,7 +10,7 @@ import UIKit
 
 // Basic App-/WebView-configuration
 let appTitle = "Nes Corruptor"
-let webAppUrl = URL(string: "https://websim.com/@Idk_JK/nes-corruptor")
+let webAppUrl = URL(string: "https://websim.com/@BookwormKevin/nes-corruptor")
 let allowedOrigin = "websim.com"
 let menuButtonTitle = NSLocalizedString("menu", comment: "")
 let menuButtonJavascript = """
