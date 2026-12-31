@@ -9,8 +9,9 @@ jobs:
       - name: Build App
         run: |
           PROJ=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
+          SCHEME=$(xcodebuild -list -project "$PROJ" | awk '/Schemes:/{getline; print; exit}' | xargs)
           xcodebuild -project "$PROJ" \
-            -alltargets \
+            -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
