@@ -27,11 +27,14 @@ class ViewController: UIViewController {
     var progressBar : UIProgressView!
 
     override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do any additional setup after loading the view, typically from a nib.
-        self.title = appTitle
-        setupApp()
-    }
+    super.viewDidLoad()
+    self.navigationController?.setNavigationBarHidden(true, animated: false)
+    self.additionalSafeAreaInsets = .zero
+    webViewContainer.translatesAutoresizingMaskIntoConstraints = true
+    webViewContainer.frame = UIScreen.main.bounds
+    self.title = appTitle
+    setupApp()
+}
 
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
