@@ -15,7 +15,7 @@ workflows:
             -destination "generic/platform=iOS" \
             -derivedDataPath build \
             IPHONEOS_DEPLOYMENT_TARGET=15.0 \
-            COMPILER_INDEX_STORE_ENABLE=NO \
+            OTHER_LDFLAGS="-Wl,-no_fixup_chains" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
