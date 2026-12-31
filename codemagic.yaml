@@ -1,0 +1,27 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build Unsigned IPA
+    max_build_duration: 15
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Build Unsigned App
+        script: |
+          PROJ=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
+          SCHEME=$(xcodebuild -list -project "$PROJ" | awk '/Schemes:/{getline; print; exit}' | xargs)
+          xcodebuild -project "$PROJ" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -qr NESCorruptor.ipa Payload
+    artifacts:
+      - NESCorruptor.ipa
