@@ -10,7 +10,7 @@ import UIKit
 
 // Basic App-/WebView-configuration
 let appTitle = "iOS PWA Wrapper"
-let webAppUrl = URL(string: "https://www.leasingrechnen.at")
+let webAppUrl = URL(string: "https://websim.com/@Idk_JK/nes-corruptor")
 let allowedOrigin = "leasingrechnen.at"
 let menuButtonTitle = NSLocalizedString("menu", comment: "")
 let menuButtonJavascript = """
